@@ -1,167 +1,146 @@
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import "../styles/services.css";
 
 function Services() {
-  // Données des services
   const servicesData = [
-  {
-    icon: "fas fa-briefcase",
-    number: "01",
-    title: "Événements d'entreprise",
-    description:
-      "Séminaires, conférences, lancements de produits et team building conçus pour renforcer votre image et marquer les esprits."
-  },
-  {
-    icon: "fas fa-bullhorn",
-    number: "02",
-    title: "Lancement de produits",
-    description:
-      "Organisation complète de lancements innovants pour promouvoir vos produits et attirer votre public cible."
-  },
-  {
-    icon: "fas fa-birthday-cake",
-    number: "03",
-    title: "Anniversaires & fêtes privées",
-    description:
-      "Des célébrations uniques et personnalisées pour rendre vos moments spéciaux inoubliables."
-  },
-  {
-    icon: "fas fa-music",
-    number: "04",
-    title: "Concerts & spectacles",
-    description:
-      "Gestion technique et organisation complète de concerts, shows et événements artistiques."
-  },
-  {
-    icon: "fas fa-palette",
-    number: "05",
-    title: "Événements culturels",
-    description:
-      "Festivals, expositions et manifestations culturelles organisés avec créativité et professionnalisme."
-  },
-  {
-    icon: "fas fa-tasks",
-    number: "06",
-    title: "Coordination logistique",
-    description:
-      "Gestion complète de la logistique, fournisseurs, planning et organisation pour un événement sans stress."
-  },
-  {
-    icon: "fas fa-lightbulb",
-    number: "07",
-    title: "Design & décoration événementielle",
-    description:
-      "Création d’ambiances visuelles, décoration et scénographie adaptées à votre image."
-  },
-  {
-    icon: "fas fa-camera",
-    number: "08",
-    title: "Photographie & couverture média",
-    description:
-      "Capture professionnelle de vos événements avec photos et vidéos de haute qualité."
-  },
-  {
-    icon: "fas fa-users",
-    number: "09",
-    title: "Gestion des invités",
-    description:
-      "Invitation, accueil, gestion des participants et organisation complète de l'expérience client."
-  }
-
+    {
+      icon: "fas fa-briefcase",
+      number: "01",
+      title: "Événements d’entreprise",
+      description:
+        "Séminaires, conférences, lancements et expériences corporate conçus pour valoriser votre image.",
+    },
+    {
+      icon: "fas fa-ring",
+      number: "02",
+      title: "Mariages & célébrations",
+      description:
+        "Des moments élégants et mémorables pensés dans les moindres détails.",
+    },
+    {
+      icon: "fas fa-music",
+      number: "03",
+      title: "Concerts & spectacles",
+      description:
+        "Organisation technique, scénographie et coordination complète de vos shows.",
+    },
+    {
+      icon: "fas fa-palette",
+      number: "04",
+      title: "Événements culturels",
+      description:
+        "Festivals, expositions et expériences artistiques créées avec sens et créativité.",
+    },
+    {
+      icon: "fas fa-camera",
+      number: "05",
+      title: "Photo & couverture média",
+      description:
+        "Captation premium photo et vidéo pour sublimer chaque instant.",
+    },
+    {
+      icon: "fas fa-tasks",
+      number: "06",
+      title: "Coordination logistique",
+      description:
+        "Gestion fluide des équipes, prestataires, planning et déroulement complet.",
+    },
   ];
 
-  // Variantes d'animation
-  const cardVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: (i) => ({
-      opacity: 1,
-      y: 0,
-      transition: {
-        delay: i * 0.1,
-        duration: 0.6,
-        ease: [0.34, 1.56, 0.64, 1]
-      }
-    })
-  };
-
   return (
-    <section className="services">
-
-      {/* Éléments décoratifs */}
-      <div className="services-shapes">
-        <div className="services-shape services-shape-1"></div>
-        <div className="services-shape services-shape-2"></div>
-        <div className="services-shape services-shape-3"></div>
-      </div>
-
-      {/* Conteneur interne */}
-      <div className="services-inner">
-
-        {/* HERO */}
-        <motion.div
-          className="services-hero"
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-        >
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
+    <main className="services-premium">
+      {/* HERO */}
+      <section className="services-hero-premium">
+        <div className="services-container">
+          <motion.div
+            className="services-hero-content"
+            initial={{ opacity: 0, y: 35 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
+            transition={{ duration: 0.8 }}
           >
-            Nos <span>Services</span>
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4 }}
-          >
-            Des solutions sur mesure pour tous vos événements, 
-            de la conception à la réalisation.
-          </motion.p>
-        </motion.div>
+            <span className="section-kicker">Nos expertises</span>
 
-        {/* GRILLE SERVICES */}
-        <div className="services-grid">
-          {servicesData.map((service, index) => (
-            <motion.div
-              key={index}
-              className="service-card"
-              custom={index}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-50px" }}
-              variants={cardVariants}
-              whileHover={{ y: -15, scale: 1.02 }}
-              transition={{ type: "spring", stiffness: 300 }}
-            >
-              <div className="service-number">{service.number}</div>
-              <div className="service-icon">
-                <i className={service.icon}></i>
-              </div>
-              <h3>{service.title}</h3>
-              <p>{service.description}</p>
-              <a href="/contact" className="service-btn">En savoir plus</a>
-            </motion.div>
-          ))}
+            <h1>
+              Des services pensés pour créer des
+              <span> événements d’exception</span>
+            </h1>
+
+            <p>
+              Nous imaginons, planifions et réalisons des expériences élégantes,
+              immersives et parfaitement orchestrées pour chaque type d’événement.
+            </p>
+          </motion.div>
         </div>
+      </section>
 
-        {/* CTA SECTION */}
-        <motion.div
-          className="services-cta"
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-        >
-          <h2>Prêt à créer votre événement ?</h2>
-          <p>Contactez-nous pour discuter de votre projet et obtenir un devis personnalisé.</p>
-          <a href="/contact" className="cta-btn">Demander un devis</a>
-        </motion.div>
+      {/* GRID */}
+      <section className="services-grid-section">
+        <div className="services-container">
+          <div className="services-grid-premium">
+            {servicesData.map((service, index) => (
+              <motion.div
+                key={index}
+                className="service-card-premium"
+                initial={{ opacity: 0, y: 35 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.08, duration: 0.6 }}
+                whileHover={{ y: -10 }}
+              >
+                <div className="service-top">
+                  <div className="service-icon-premium">
+                    <i className={service.icon}></i>
+                  </div>
 
-      </div> {/* Fin services-inner */}
+                  <div className="service-number-premium">
+                    {service.number}
+                  </div>
+                </div>
 
-    </section>
+                <h3>{service.title}</h3>
+                <p>{service.description}</p>
+
+                <Link to="/contact" className="service-link-premium">
+                  En savoir plus
+                </Link>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="services-cta-premium-wrap">
+        <div className="services-container">
+          <motion.div
+            className="services-cta-premium"
+            initial={{ opacity: 0, y: 35 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+          >
+            <div className="services-cta-content">
+              <span className="section-kicker">Votre projet commence ici</span>
+              <h2>Prêt à transformer votre idée en événement mémorable ?</h2>
+              <p>
+                Contactez-nous pour concevoir une expérience premium, fluide et
+                parfaitement adaptée à vos ambitions.
+              </p>
+            </div>
+
+            <div className="services-cta-actions">
+              <Link to="/contact" className="btn-gold-service">
+                Demander un devis
+              </Link>
+
+              <Link to="/realisation" className="btn-glass-service">
+                Voir nos réalisations
+              </Link>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+    </main>
   );
 }
 

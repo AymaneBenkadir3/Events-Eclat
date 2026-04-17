@@ -1,202 +1,168 @@
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import EventCard from "../components/EventCard";
 import "../styles/realisation.css";
 
 function Realisations() {
-  // Données des projets
   const projects = [
     {
       id: 1,
       image: "/assets/event1.jpg",
       title: "Annual Meetings 2023",
       category: "Conférence",
-      description: "Organisation et gestion complète de l'événement pour 500+ participants.",
-      badge: "Nouveau"
+      description: "Gestion complète d’un événement premium pour 500+ invités.",
+      badge: "Premium",
     },
     {
       id: 2,
       image: "/assets/event2.jpg",
       title: "Rabat Gaming City",
       category: "Salon",
-      description: "Conception et installation du stand gaming interactif.",
-      badge: "Tendance"
+      description: "Stand interactif et expérience immersive sur mesure.",
+      badge: "Tendance",
     },
     {
       id: 3,
       image: "/assets/event3.jpg",
       title: "Gala de Charité",
       category: "Soirée",
-      description: "Organisation d'une soirée de gala pour 300 invités.",
+      description: "Soirée élégante conçue pour 300 invités.",
     },
     {
       id: 4,
       image: "/assets/event4.jpg",
       title: "Tech Summit 2024",
-      category: "Conférence",
-      description: "Gestion logistique et coordination des intervenants.",
-      badge: "Nouveau"
+      category: "Corporate",
+      description: "Coordination, speakers et logistique événementielle.",
+      badge: "Nouveau",
     },
     {
       id: 5,
       image: "/assets/event5.jpeg",
       title: "Festival Mawazine",
       category: "Festival",
-      description: "Coordination des espaces VIP et backstage.",
+      description: "Gestion VIP, backstage et expérience visiteurs.",
     },
     {
       id: 6,
       image: "/assets/event6.jpeg",
       title: "Mariage Royal",
       category: "Mariage",
-      description: "Décoration et planification complète de la cérémonie.",
-      badge: "Premium"
+      description: "Décoration, planification et émotion sur mesure.",
+      badge: "Signature",
     },
-    {
-      id: 7,
-      image: "/assets/event7.jpeg",
-      title: "Séminaire d'entreprise",
-      category: "Corporate",
-      description: "Organisation d'un séminaire pour 200 employés.",
-    },
-    {
-      id: 8,
-      image: "/assets/event8.jpeg",
-      title: "Exposition d'art",
-      category: "Exposition",
-      description: "Scénographie et installation des œuvres.",
-    },
-    {
-      id: 9,
-      image: "/assets/event9.jpeg",
-      title: "Lancement de produit",
-      category: "Corporate",
-      description: "Événement de lancement pour une marque internationale.",
-      badge: "Nouveau"
-    },
-    {
-      id: 10,
-      image: "/assets/event10.jpeg",
-      title: "Conférence internationale",
-      category: "Conférence",
-      description: "Événement de lancement pour une marque internationale.",
-      badge: "Nouveau"
-    },
-    {
-      id: 11,
-      image: "/assets/event11.jpeg",
-      title: "Lancement de produit",
-      category: "Corporate",
-      description: "Événement de lancement pour une marque internationale.",
-      badge: "Nouveau"
-    }
   ];
 
-  // Variantes d'animation pour les cartes
-  const cardVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: (i) => ({
-      opacity: 1,
-      y: 0,
-      transition: {
-        delay: i * 0.1,
-        duration: 0.6,
-        ease: [0.34, 1.56, 0.64, 1]
-      }
-    })
-  };
+  const filters = [
+    "Tous",
+    "Corporate",
+    "Mariage",
+    "Festival",
+    "Conférence",
+    "Soirée",
+  ];
 
   return (
-    <section className="realisations">
-
-      {/* Éléments décoratifs */}
-      <div className="realisations-shapes">
-        <div className="realisations-shape realisations-shape-1"></div>
-        <div className="realisations-shape realisations-shape-2"></div>
-        <div className="realisations-shape realisations-shape-3"></div>
-      </div>
-
-      {/* Conteneur interne pour centrer */}
-      <div className="realisations-inner">
-
-        {/* HERO SECTION */}
-        <motion.div
-          className="realisations-hero"
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: [0.34, 1.56, 0.64, 1] }}
-        >
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
+    <main className="realisations-premium">
+      {/* HERO */}
+      <section className="realisations-hero-premium">
+        <div className="realisations-container">
+          <motion.div
+            className="realisations-hero-content"
+            initial={{ opacity: 0, y: 35 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2, duration: 0.6 }}
+            transition={{ duration: 0.8 }}
           >
-            Nos <span>Réalisations</span>
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4, duration: 0.6 }}
-          >
-            Découvrez quelques-uns des événements que nous avons conçus et réalisés 
-            pour nos clients, avec passion et créativité.
-          </motion.p>
-        </motion.div>
+            <span className="section-kicker">Nos réalisations</span>
 
-        {/* FILTRES (optionnel) */}
-        <motion.div 
-          className="projects-filters"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.5 }}
-        >
-          <button className="filter-btn active">Tous</button>
-          <button className="filter-btn">Conférences</button>
-          <button className="filter-btn">Salons</button>
-          <button className="filter-btn">Soirées</button>
-          <button className="filter-btn">Mariages</button>
-          <button className="filter-btn">Corporate</button>
-        </motion.div>
+            <h1>
+              Des projets qui illustrent notre
+              <span> exigence créative</span>
+            </h1>
 
-        {/* GRILLE DE PROJETS */}
-        <div className="projects-grid">
-          {projects.map((project, index) => (
-            <motion.div
-              key={project.id}
-              custom={index}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-50px" }}
-              variants={cardVariants}
-              whileHover={{ y: -15, scale: 1.02 }}
-              transition={{ type: "spring", stiffness: 300 }}
-            >
-              <EventCard 
-                image={project.image}
-                title={project.title}
-                category={project.category}
-                description={project.description}
-                badge={project.badge}
-              />
-            </motion.div>
-          ))}
+            <p>
+              Découvrez une sélection d’événements imaginés et réalisés avec
+              précision, élégance et sens du détail.
+            </p>
+          </motion.div>
         </div>
+      </section>
 
-        {/* SECTION CTA */}
-        <motion.div
-          className="projects-cta"
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-        >
-          <h2>Vous avez un projet en tête ?</h2>
-          <p>Confiez-nous la réalisation de votre prochain événement et laissez-nous créer quelque chose d'unique.</p>
-          <a href="/contact" className="cta-btn">Discuter de votre projet</a>
-        </motion.div>
+      {/* FILTERS */}
+      <section className="filters-wrap">
+        <div className="realisations-container">
+          <div className="projects-filters-premium">
+            {filters.map((item, index) => (
+              <button
+                key={index}
+                className={`filter-btn-premium ${index === 0 ? "active" : ""}`}
+              >
+                {item}
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
 
-      </div> {/* Fin realisations-inner */}
+      {/* GRID */}
+      <section className="projects-section-premium">
+        <div className="realisations-container">
+          <div className="projects-grid-premium">
+            {projects.map((project, index) => (
+              <motion.div
+                key={project.id}
+                initial={{ opacity: 0, y: 35 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.08, duration: 0.6 }}
+                whileHover={{ y: -10 }}
+              >
+                <EventCard
+                  image={project.image}
+                  title={project.title}
+                  category={project.category}
+                  description={project.description}
+                  badge={project.badge}
+                />
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
 
-    </section>
+      {/* CTA */}
+      <section className="realisations-cta-wrap">
+        <div className="realisations-container">
+          <motion.div
+            className="realisations-cta-premium"
+            initial={{ opacity: 0, y: 35 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+          >
+            <div className="realisations-cta-content">
+              <span className="section-kicker">Votre événement demain</span>
+
+              <h2>Vous avez une idée ? Créons ensemble quelque chose d’unique.</h2>
+
+              <p>
+                Nous transformons vos ambitions en expériences mémorables grâce à
+                une exécution premium et une vision créative forte.
+              </p>
+            </div>
+
+            <div className="realisations-cta-actions">
+              <Link to="/contact" className="btn-gold-real">
+                Discuter de votre projet
+              </Link>
+
+              <Link to="/services" className="btn-glass-real">
+                Voir nos services
+              </Link>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+    </main>
   );
 }
 

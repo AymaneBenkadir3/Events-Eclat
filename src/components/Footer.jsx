@@ -1,52 +1,71 @@
-import { color, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import "../styles/footer.css";
 import { Link } from "react-router-dom";
 
 const Footer = () => {
   return (
-    <footer className="footer">
-      <div className="footer-container">
+    <footer className="footer-premium">
+      <div className="footer-glow footer-glow-1"></div>
+      <div className="footer-glow footer-glow-2"></div>
 
-        {/* LEFT - BRAND */}
+      <div className="footer-container-premium">
+        {/* BRAND */}
         <motion.div
-          className="footer-brand"
-          initial={{ opacity: 0, y: 40 }}
+          className="footer-brand-premium"
+          initial={{ opacity: 0, y: 35 }}
           whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="logo">BZ EventServices</h2>
-          <p>Là où les instants deviennent magiques</p>
+          <div className="footer-logo-row">
+            <span className="footer-logo-mark">BZ</span>
+            <h2 className="footer-logo-text">
+              Event<span>Services</span>
+            </h2>
+          </div>
 
-          {/* SOCIAL MEDIA ICONS - AJOUTÉS ICI */}
-          <div className="socials">
+          <p className="footer-brand-text">
+            Nous concevons des événements élégants, immersifs et parfaitement
+            orchestrés pour transformer chaque occasion en souvenir mémorable.
+          </p>
+
+          <div className="footer-socials-premium">
             <a
               href="https://www.instagram.com/ste_bz_event_services?igsh=NTNnNnRzYWc3OWY1"
               target="_blank"
               rel="noopener noreferrer"
-              className="social-link instagram"
               aria-label="Instagram"
             >
               <i className="fab fa-instagram"></i>
             </a>
+
             <a
               href="https://www.facebook.com/share/1GNdLcyHGF/?mibextid=wwXIfr"
               target="_blank"
               rel="noopener noreferrer"
-              className="social-link facebook"
               aria-label="Facebook"
             >
               <i className="fab fa-facebook-f"></i>
             </a>
 
+            <a
+              href="https://wa.me/212661404911"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="WhatsApp"
+            >
+              <i className="fab fa-whatsapp"></i>
+            </a>
           </div>
         </motion.div>
 
         {/* SERVICES */}
         <motion.div
-          className="footer-links"
-          initial={{ opacity: 0, y: 40 }}
+          className="footer-column-premium"
+          initial={{ opacity: 0, y: 35 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.1, duration: 0.6 }}
         >
           <h3>Services</h3>
           <ul>
@@ -60,17 +79,18 @@ const Footer = () => {
 
         {/* QUICK LINKS */}
         <motion.div
-          className="footer-links"
-          initial={{ opacity: 0, y: 40 }}
+          className="footer-column-premium"
+          initial={{ opacity: 0, y: 35 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.2, duration: 0.6 }}
         >
-          <h3>Quick Links</h3>
+          <h3>Navigation</h3>
           <ul>
             <li><Link to="/">Accueil</Link></li>
             <li><Link to="/services">Nos Services</Link></li>
             <li><Link to="/about">À propos</Link></li>
-            <li><Link to="/contact">Contactez Nous</Link></li>
+            <li><Link to="/contact">Contactez-nous</Link></li>
             <li><Link to="/blog">Blog</Link></li>
             <li><Link to="/faq">FAQ</Link></li>
           </ul>
@@ -78,71 +98,67 @@ const Footer = () => {
 
         {/* CONTACT */}
         <motion.div
-          className="footer-links"
-          initial={{ opacity: 0, y: 40 }}
+          className="footer-column-premium footer-contact-premium"
+          initial={{ opacity: 0, y: 35 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.6 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.3, duration: 0.6 }}
         >
           <h3>Contact</h3>
 
-          <div className="contact-info">
-            <div className="contact-item">
+          <div className="footer-contact-list">
+            <div className="footer-contact-item">
               <i className="fas fa-map-marker-alt"></i>
-              <span style={{ color: 'black' }}>
-              Sale LAAYAYDA <br />
-               MAGASIN N 4 RESIDENCE AL AMINE IMM 17 
-               
+              <span>
+                Salé Laayayda <br />
+                Magasin N 4 Résidence Al Amine Imm 17
               </span>
             </div>
 
-            <div className="contact-item">
+            <div className="footer-contact-item">
               <i className="fas fa-envelope"></i>
-              <a href="mailto:bzeventservicessarlau@gmail.com" style={{ color: 'black' }}>bzeventservicessarlau@gmail.com</a>
+              <a href="mailto:bzeventservicessarlau@gmail.com">
+                bzeventservicessarlau@gmail.com
+              </a>
             </div>
 
-            <div className="contact-item">
+            <div className="footer-contact-item">
               <i className="fas fa-phone-alt"></i>
-              <a href="tel:+212661404911" style={{ color: 'black' }}>+212 6 61 40 49 11</a>
+              <a href="tel:+212661404911">+212 6 61 40 49 11</a>
             </div>
 
-            <div className="contact-item">
+            <div className="footer-contact-item">
               <i className="fas fa-clock"></i>
-              <span style={{ color: 'black' }}>Lun-Sam: 9h00 - 19h00</span>
+              <span>Lun - Sam : 9h00 - 19h00</span>
             </div>
           </div>
         </motion.div>
-
       </div>
 
       {/* BOTTOM */}
-      <div className="footer-bottom">
-        <div className="footer-copyright">
-          <i className="far fa-copyright"></i> 2026 BZ EventServices — Tous droits réservés
-        </div>
+      <div className="footer-bottom-premium">
+        <div className="footer-bottom-inner">
+          <p className="footer-copy">
+            © 2026 BZ EventServices — Tous droits réservés
+          </p>
 
-        <div className="footer-legal">
-          <Link to="/mentions-legales">
-            <i className="fas fa-gavel"></i> Mentions légales
-          </Link>
-          <Link to="/politique-confidentialite">
-            <i className="fas fa-lock"></i> Politique de confidentialité
-          </Link>
-          <Link to="/cgv">
-            <i className="fas fa-file-contract"></i> CGV
-          </Link>
-        </div>
+          <div className="footer-legal-premium">
+            <Link to="/mentions-legales">Mentions légales</Link>
+            <Link to="/politique-confidentialite">Politique de confidentialité</Link>
+            <Link to="/cgv">CGV</Link>
+          </div>
 
-        <div className="footer-lang">
-          <i className="fas fa-globe"></i>
-          <span>FR</span>
-          <i className="fas fa-chevron-down"></i>
+          <div className="footer-lang-premium">
+            <i className="fas fa-globe"></i>
+            <span>FR</span>
+          </div>
         </div>
       </div>
 
-      {/* WHATSAPP BUTTON */}
+      {/* WHATSAPP FLOAT */}
       <a
         href="https://wa.me/212661404911"
-        className="whatsapp-btn"
+        className="whatsapp-btn-premium"
         target="_blank"
         rel="noopener noreferrer"
         aria-label="WhatsApp"

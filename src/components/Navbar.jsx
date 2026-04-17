@@ -5,102 +5,96 @@ import "../styles/header.css";
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const location = useLocation();
 
-  // Gérer le scroll pour ajouter la classe scrolled
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
+      setScrolled(window.scrollY > 40);
+
+      const currentProgress = window.scrollY;
+      const scrollHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+
+      if (scrollHeight > 0) {
+        setScrollProgress((currentProgress / scrollHeight) * 100);
+      } else {
+        setScrollProgress(0);
+      }
     };
+
+    handleScroll();
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Fermer le menu mobile quand on change de page
   useEffect(() => {
     setMenuOpen(false);
-  }, [location]);
+  }, [location.pathname]);
 
-  // Calcul de la progression du scroll pour la barre
-  const [scrollProgress, setScrollProgress] = useState(0);
-  useEffect(() => {
-    const updateScrollProgress = () => {
-      const currentProgress = window.scrollY;
-      const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
-      if (scrollHeight) {
-        setScrollProgress((currentProgress / scrollHeight) * 100);
-      }
-    };
-    window.addEventListener("scroll", updateScrollProgress);
-    return () => window.removeEventListener("scroll", updateScrollProgress);
-  }, []);
+  const isActive = (path) => location.pathname === path;
 
   return (
-    <header className={`header ${scrolled ? "scrolled" : ""}`}>
-      <div className="nav-container">
+    <header className={`header-premium ${scrolled ? "scrolled" : ""}`}>
+      <div className="header-shell">
+        <div className="nav-container-premium">
+          <Link to="/" className="logo-main-premium">
+            <span className="logo-mark">BZ</span>
+            <span className="logo-text">
+              Event<span>Services</span>
+            </span>
+          </Link>
 
-        {/* Logo avec lien */}
-        <Link to="/" className="logo-main">
-          BZ EventServices
-        </Link>
+          <nav className={`nav-links-premium ${menuOpen ? "active" : ""}`}>
+            <Link
+              to="/"
+              className={`nav-link-premium ${isActive("/") ? "active" : ""}`}
+            >
+              Accueil
+            </Link>
 
-        {/* Navigation Links */}
-        <nav className={`nav-links ${menuOpen ? "active" : ""}`}>
-          <Link 
-            to="/" 
-            className={`nav-link ${location.pathname === "/" ? "active" : ""}`}
-          >
-            Accueil
-          </Link>
-          
-          <Link 
-            to="/about" 
-            className={`nav-link ${location.pathname === "/about" ? "active" : ""}`}
-          >
-            À propos
-          </Link>
-          
-          <Link 
-            to="/services" 
-            className={`nav-link ${location.pathname === "/services" ? "active" : ""}`}
-          >
-            Services
-          </Link>
-          
-          <Link 
-            to="/realisation" 
-            className={`nav-link ${location.pathname === "/realisation" ? "active" : ""}`}
-          >
-            Réalisations
-          </Link>
-          
-          <Link 
-            to="/contact" 
-            className="nav-link contact-btn"
-          >
-            Contact
-          </Link>
-        </nav>
+            <Link
+              to="/about"
+              className={`nav-link-premium ${isActive("/about") ? "active" : ""}`}
+            >
+              À propos
+            </Link>
 
-        {/* Mobile Menu Button */}
-        <div
-          className={`hamburger ${menuOpen ? "active" : ""}`}
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Menu"
-          role="button"
-          tabIndex={0}
-          onKeyDown={(e) => e.key === "Enter" && setMenuOpen(!menuOpen)}
-        >
-          <span></span>
-          <span></span>
-          <span></span>
+            <Link
+              to="/services"
+              className={`nav-link-premium ${isActive("/services") ? "active" : ""}`}
+            >
+              Services
+            </Link>
+
+            <Link
+              to="/realisation"
+              className={`nav-link-premium ${isActive("/realisation") ? "active" : ""}`}
+            >
+              Réalisations
+            </Link>
+
+            <Link to="/contact" className="contact-btn-premium">
+              Contact
+            </Link>
+          </nav>
+
+          <button
+            type="button"
+            className={`hamburger-premium ${menuOpen ? "active" : ""}`}
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label="Ouvrir le menu"
+            aria-expanded={menuOpen}
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
         </div>
-
       </div>
 
-      {/* Barre de progression */}
-      <div 
-        className="scroll-progress" 
+      <div
+        className="scroll-progress-premium"
         style={{ width: `${scrollProgress}%` }}
         aria-hidden="true"
       ></div>
