@@ -1,0 +1,368 @@
+/* ========================================
+   HEADER/NAVBAR - SIMPLE & PROFESSIONNEL
+   Style : Épuré, Élégant, Cohérent
+   ======================================== */
+
+/* Import des polices */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Mêmes couleurs que le footer */
+  --header-primary: #0A1929;
+  --header-accent: #D45D4A;
+  --header-text: #1E293B;
+  --header-text-light: #64748B;
+  --header-bg: rgba(255, 255, 255, 0.9);
+  --header-border: rgba(0, 0, 0, 0.05);
+  
+  /* Typographie */
+  --font-primary: 'Inter', sans-serif;
+  
+  /* Transitions */
+  --transition: all 0.2s ease;
+}
+
+/* ===== HEADER ===== */
+.header {
+  position: fixed;
+  width: 100%;
+  top: 20px;
+  left: 0;
+  z-index: 1000;
+  padding: 0 20px;
+  transition: var(--transition);
+}
+
+.header.scrolled {
+  top: 0;
+}
+
+.header.scrolled .nav-container {
+  background: var(--header-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-color: var(--header-border);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+/* Conteneur */
+.nav-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 12px 32px;
+  
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  
+  background: white;
+  border: 1px solid var(--header-border);
+  border-radius: 50px;
+  
+  transition: var(--transition);
+}
+
+/* ===== LOGO ===== */
+.logo-main {
+  font-size: 24px;
+  font-weight: 600;
+  font-family: var(--font-primary);
+  color: var(--header-primary);
+  text-decoration: none;
+  letter-spacing: -0.3px;
+}
+
+.logo-main:hover {
+  color: var(--header-accent);
+}
+
+/* ===== NAVIGATION ===== */
+.nav-links {
+  display: flex;
+  gap: 40px;
+  align-items: center;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--header-text);
+  font-family: var(--font-primary);
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+.nav-link:hover {
+  color: var(--header-accent);
+}
+
+.nav-link.active {
+  color: var(--header-accent);
+  font-weight: 600;
+}
+
+/* ===== BOUTON CONTACT ===== */
+.contact-btn {
+  padding: 10px 28px;
+  border-radius: 40px;
+  background: var(--header-primary);
+  color: white !important;
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+.contact-btn:hover {
+  background: var(--header-accent);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(212, 93, 74, 0.3);
+}
+
+/* ===== HAMBURGER ===== */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  padding: 8px;
+  z-index: 1001;
+}
+
+.hamburger span {
+  width: 22px;
+  height: 2px;
+  background: var(--header-primary);
+  margin: 3px 0;
+  transition: var(--transition);
+}
+
+.hamburger.active span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+  background: var(--header-accent);
+}
+
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -5px);
+  background: var(--header-accent);
+}
+
+/* ===== RESPONSIVE DESIGN AMÉLIORÉ ===== */
+
+/* Tablette */
+@media (max-width: 992px) {
+  .nav-links {
+    gap: 25px;
+  }
+  
+  .nav-link {
+    font-size: 0.9rem;
+  }
+  
+  .contact-btn {
+    padding: 8px 22px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .header {
+    top: 10px;
+    padding: 0 15px;
+  }
+  
+  .header.scrolled {
+    top: 5px;
+  }
+  
+  .nav-container {
+    padding: 10px 20px;
+  }
+  
+  .logo-main {
+    font-size: 20px;
+  }
+  
+  .hamburger {
+    display: flex;
+  }
+  
+  .nav-links {
+    position: fixed;
+    top: 70px;
+    left: 15px;
+    right: 15px;
+    
+    flex-direction: column;
+    gap: 5px;
+    
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    border: 1px solid var(--header-border);
+    
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-20px);
+    transition: all 0.3s ease;
+    z-index: 1000;
+  }
+  
+  .nav-links.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+  
+  .nav-link {
+    width: 100%;
+    text-align: center;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 1rem;
+  }
+  
+  .nav-link:hover {
+    background: rgba(212, 93, 74, 0.05);
+  }
+  
+  .nav-link.active {
+    background: rgba(212, 93, 74, 0.1);
+  }
+  
+  .contact-btn {
+    width: 100%;
+    text-align: center;
+    margin-top: 10px;
+    padding: 12px;
+  }
+  
+  .contact-btn:hover {
+    transform: translateY(-2px);
+  }
+}
+
+/* Petit mobile */
+@media (max-width: 480px) {
+  .header {
+    top: 5px;
+    padding: 0 10px;
+  }
+  
+  .nav-container {
+    padding: 8px 16px;
+  }
+  
+  .logo-main {
+    font-size: 18px;
+  }
+  
+  .hamburger {
+    padding: 6px;
+  }
+  
+  .hamburger span {
+    width: 20px;
+    margin: 2.5px 0;
+  }
+  
+  .nav-links {
+    top: 60px;
+    left: 10px;
+    right: 10px;
+    padding: 15px;
+  }
+  
+  .nav-link {
+    padding: 10px;
+    font-size: 0.95rem;
+  }
+  
+  .contact-btn {
+    padding: 10px;
+  }
+}
+
+/* Très petit mobile */
+@media (max-width: 360px) {
+  .logo-main {
+    font-size: 16px;
+  }
+  
+  .nav-container {
+    padding: 6px 12px;
+  }
+  
+  .hamburger span {
+    width: 18px;
+  }
+}
+
+/* Mode sombre (optionnel mais cohérent) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --header-bg: rgba(10, 25, 41, 0.9);
+    --header-text: #FFFFFF;
+    --header-text-light: #CCCCCC;
+    --header-border: rgba(255, 255, 255, 0.1);
+  }
+  
+  .nav-container {
+    background: var(--header-bg);
+  }
+  
+  .nav-link {
+    color: rgba(255, 255, 255, 0.9);
+  }
+  
+  .hamburger span {
+    background: white;
+  }
+  
+  .nav-links {
+    background: var(--header-primary);
+  }
+  
+  .nav-link:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+  
+  .nav-link.active {
+    background: rgba(212, 93, 74, 0.3);
+  }
+}
+
+/* Support pour les très grands écrans */
+@media (min-width: 1800px) {
+  .nav-container {
+    max-width: 1600px;
+    padding: 16px 40px;
+  }
+  
+  .logo-main {
+    font-size: 28px;
+  }
+  
+  .nav-link {
+    font-size: 1rem;
+  }
+  
+  .contact-btn {
+    padding: 12px 32px;
+  }
+}
+
+/* Réduction de mouvement */
+@media (prefers-reduced-motion: reduce) {
+  .header,
+  .nav-container,
+  .nav-link,
+  .contact-btn,
+  .hamburger span,
+  .nav-links {
+    transition: none !important;
+    animation: none !important;
+  }
+}

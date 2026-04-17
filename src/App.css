@@ -1,0 +1,21 @@
+.hero {
+  padding: 80px;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 3rem;
+}
+
+.hero p {
+  margin: 20px 0;
+}
+
+button {
+  padding: 12px 30px;
+  border: none;
+  border-radius: 10px;
+  background: #00eaff;
+  color: black;
+  cursor: pointer;
+}

@@ -1,0 +1,153 @@
+/* ===== HERO CONTAINER ===== */
+.hero {
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== SLIDE IMAGE ===== */
+.hero-slide {
+  width: 100%;
+  height: 100vh;
+  background-size: cover;
+  background-position: center;
+  position: absolute;
+  inset: 0;
+
+  /* cinematic zoom effect */
+  animation: heroZoom 12s ease-in-out infinite alternate;
+}
+
+/* zoom animation */
+@keyframes heroZoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+
+/* ===== DARK + COLOR OVERLAY ===== */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      to top,
+      rgba(0,0,0,0.85),
+      rgba(0,0,0,0.4),
+      transparent
+    ),
+    radial-gradient(
+      circle at 30% 50%,
+      rgba(0,234,255,0.15),
+      transparent 60%
+    );
+}
+
+/* ===== HERO CONTENT (GLASSMORPHISM) ===== */
+.hero-content {
+  position: absolute;
+  bottom: 80px;
+  left: 80px;
+  max-width: 650px;
+  color: white;
+
+  /* glass effect */
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+
+  background: rgba(255,255,255,0.08);
+  border-radius: 24px;
+  padding: 40px;
+
+  border: 1px solid rgba(255,255,255,0.15);
+
+  /* soft glow */
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+
+  /* animation */
+  animation: fadeUp 1s ease forwards;
+}
+
+/* ===== TEXT ANIMATION ===== */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== TITLE ===== */
+.hero-content h1 {
+  font-size: 3.5rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+  letter-spacing: 1px;
+}
+
+/* ===== DESCRIPTION ===== */
+.hero-content p {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  opacity: 0.9;
+}
+
+/* ===== BUTTON STYLE ===== */
+.hero-content button {
+  margin-top: 20px;
+  padding: 14px 35px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+
+  background: linear-gradient(135deg, #00eaff, #007cf0);
+  color: black;
+  font-weight: 600;
+
+  transition: 0.3s ease;
+}
+
+.hero-content button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(0,234,255,0.5);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .hero-content {
+    left: 40px;
+    right: 40px;
+    bottom: 60px;
+  }
+
+  .hero-content h1 {
+    font-size: 2.8rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-content {
+    left: 20px;
+    right: 20px;
+    bottom: 40px;
+    padding: 25px;
+  }
+
+  .hero-content h1 {
+    font-size: 2rem;
+  }
+
+  .hero-content p {
+    font-size: 1rem;
+  }
+}
